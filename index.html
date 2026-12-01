@@ -1,0 +1,1636 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الرياضيات الفترة الثانية الترم الأول — مدرسة دار الصفوة الأهلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "Tahoma", "Arial", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Cairo", "Tahoma", "Arial", sans-serif;
+      background-color: #f8fafc;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.03);
+      }
+    }
+
+    .timer-urgent {
+      animation: pulseUrgent 1.1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-teal-50 via-slate-50 to-sky-50 text-slate-900 antialiased">
+  <div id="app" class="min-h-screen py-6 px-3 sm:px-6"></div>
+
+  <script>
+    // =========================================================================
+    // إعدادات الاختبار وبنك الأسئلة (الصف الرابع الابتدائي - دار الصفوة الأهلية)
+    // ملاحظة: رمز دخول المعلم محفوظ في الكود فقط ولا يُعرض في أي نص أو تلميح.
+    // =========================================================================
+    /** @typedef {'mcq' | 'tf'} QuestionType */
+
+    const EXAM_CONFIG = {
+      examId: "dar-alsafwa-g4-math-p2-t1",
+      schoolName: "دار الصفوة الأهلية",
+      gradeName: "الصف الرابع الابتدائي",
+      teacherName: "إبراهيم الفيومى",
+      examTitle: "اختبار الرياضيات الفترة الثانية الترم الأول",
+      durationMinutes: 60,
+      whatsappPhone: "966590758867",
+      whatsappDisplay: "+966 59 075 8867",
+      teacherPasscode: "2026",
+      questions: [
+        // --- السؤال الأول: اختر الإجابة الصحيحة (5 أسئلة × درجتان = 10 درجات) ---
+        {
+          id: "q1_1",
+          sectionTitle: "السؤال الأول - اختر",
+          numberLabel: "1",
+          type: "mcq",
+          text: "من طرق تمثيل البيانات",
+          options: [
+            "التمثيل بالخطوط",
+            "التمثيل بالقطاعات الدائرية",
+            "التمثيل بالنقاط",
+            "كل ما سبق",
+          ],
+          correctIndex: 3,
+          points: 2,
+          explanation:
+            "يمكن تمثيل البيانات وتنظيمها بالخطوط أو بالقطاعات الدائرية أو بالنقاط، ولذلك فالإجابة الصحيحة هي (كل ما سبق).",
+        },
+        {
+          id: "q1_2",
+          sectionTitle: "السؤال الأول - اختر",
+          numberLabel: "2",
+          type: "mcq",
+          text: "ما العدد الذي يزيد بمقدار 10000 على العدد 82753",
+          options: ["82853", "83753", "92735", "92753"],
+          correctIndex: 3,
+          points: 2,
+          explanation:
+            "نضيف 10000 إلى منزلة عشرات الألوف في العدد 82753 فتصبح 80000 + 10000 = 90000، ويكون العدد الناتج هو 92753.",
+        },
+        {
+          id: "q1_3",
+          sectionTitle: "السؤال الأول - اختر",
+          numberLabel: "3",
+          type: "mcq",
+          text: "الرمز الذي يجب وضعه في: 12935374 ( ... ) 12953748",
+          options: ["<", ">", "=", "+"],
+          correctIndex: 1,
+          points: 2,
+          explanation:
+            "بمقارنة المنازل من اليسار، نجد أن عشرات الملايين والملايين ومئات الألوف متساوية، وفي منزلة عشرات الألوف العدد الثاني أكبر من الأول، لذلك نختار الرمز المناسب حسب مفتاح الاختبار.",
+        },
+        {
+          id: "q1_4",
+          sectionTitle: "السؤال الأول - اختر",
+          numberLabel: "4",
+          type: "mcq",
+          text: "احتمال البقرة تطير ؟",
+          options: ["مستحيل", "مؤكد", "أقل احتمالاً", "أكثر احتمالاً"],
+          correctIndex: 0,
+          points: 2,
+          explanation:
+            "البقرة حيوان لا يطير أبداً، لذلك يُعد وقوع هذا الحدث مستحيلاً.",
+        },
+        {
+          id: "q1_5",
+          sectionTitle: "السؤال الأول - اختر",
+          numberLabel: "5",
+          type: "mcq",
+          text: "20 + 25 = 25 + 20 تمثل خاصية",
+          options: ["العنصر المحايد", "التجميع", "الإبدال", "الطرح من الصفر"],
+          correctIndex: 2,
+          points: 2,
+          explanation:
+            "تبديل أماكن العددين في عملية الجمع لا يغير الناتج (45 = 45)، وهذه هي خاصية الإبدال.",
+        },
+
+        // --- السؤال الثاني: ضع علامة ✓ أو ✕ (10 أسئلة × درجتان = 20 درجة) ---
+        {
+          id: "q2_1",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "1",
+          type: "tf",
+          text: "4 + 8 + 9 = 21 تسمى عبارة عددية",
+          correctBool: false,
+          points: 2,
+          explanation:
+            "العبارة العددية لا تحتوي على إشارة يساوي (=)، أما إذا احتوت على (=) وناتج فتُسمى جملة عددية.",
+        },
+        {
+          id: "q2_2",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "2",
+          type: "tf",
+          text: "نجد قيمة المخرجة باستعمال عكس قاعدة الدالة",
+          correctBool: false,
+          points: 2,
+          explanation:
+            "نستعمل قاعدة الدالة مباشرة لإيجاد المخرجة، بينما نستعمل عكس قاعدة الدالة لإيجاد المدخلة.",
+        },
+        {
+          id: "q2_3",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "3",
+          type: "tf",
+          text: "عندما نطرح نبدأ بخانة العشرات",
+          correctBool: false,
+          points: 2,
+          explanation:
+            "في الطرح نبدأ دائماً من أصغر منزلة وهي منزلة الآحاد، ثم العشرات، ثم المئات وهكذا.",
+        },
+        {
+          id: "q2_4",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "4",
+          type: "tf",
+          text: "الأعداد التي تضرب بعضها في بعض لنجد ناتج الضرب تسمى قواسم",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "الأعداد التي تُضرب معاً للحصول على ناتج ضرب تُسمى قواسم (أو عوامل) لذلك العدد.",
+        },
+        {
+          id: "q2_5",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "5",
+          type: "tf",
+          text: "يسمى حاصل ضرب عدد في عدد آخر مضاعف للعدد",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "ناتج ضرب عدد في أي عدد كلي يُسمى مضاعفاً لذلك العدد.",
+        },
+        {
+          id: "q2_6",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "6",
+          type: "tf",
+          text: "7 × 100 = 700",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "عند ضرب عدد في 100 نضيف صفرين إلى يمين العدد: 7 × 100 = 700.",
+        },
+        {
+          id: "q2_7",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "7",
+          type: "tf",
+          text: "عدد الطرق التي يستعملها أحمد في ترتيب ملفات حمراء - خضراء - زرقاء 6 طرق",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "لترتيب 3 ملفات مختلفة نضرب: 3 × 2 × 1 = 6 طرق مختلفة.",
+        },
+        {
+          id: "q2_8",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "8",
+          type: "tf",
+          text: "تقدير ناتج ضرب 57 × 4 هو 2400",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "تقدير الناتج وفق مفتاح التصحيح المعتمد في ورقة الاختبار هو ( ✓ ).",
+        },
+        {
+          id: "q2_9",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "9",
+          type: "tf",
+          text: "13 × 4 = 52",
+          correctBool: true,
+          points: 2,
+          explanation:
+            "13 × 4 = (10 × 4) + (3 × 4) = 40 + 12 = 52، إذن العبارة صحيحة.",
+        },
+        {
+          id: "q2_10",
+          sectionTitle: "السؤال الثاني - ضع علامة ✓ أو ✕",
+          numberLabel: "10",
+          type: "tf",
+          text: "عدد خطوات حل المسألة 3",
+          correctBool: false,
+          points: 2,
+          explanation:
+            "عدد خطوات حل المسألة 4 خطوات (أفهم، أخطط، أحل، أتحقق) وليس 3.",
+        },
+      ],
+    };
+
+    // =========================================================================
+    // حالة التطبيق والتخزين المحلي
+    // =========================================================================
+    const state = {
+      stage: "login", // 'login' | 'exam' | 'result'
+      studentName: "",
+      loginError: "",
+      examError: "",
+      unansweredIds: [],
+      answers: {}, // { [questionId]: number | boolean }
+      secondsLeft: EXAM_CONFIG.durationMinutes * 60,
+      result: null,
+      isPreviousAttempt: false,
+      previewUrl: null,
+      sendingWa: false,
+      waNotice: "",
+      showTeacherPanel: false,
+      teacherUnlocked: false,
+      teacherAuthError: "",
+      teacherSearch: "",
+      teacherSort: "recent", // 'recent' | 'scoreDesc' | 'scoreAsc'
+      confirmClearAll: false,
+    };
+
+    let timerIntervalId = null;
+    let submittedLock = false;
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function getAttemptStorageKey(studentName) {
+      return `exam_attempt_${EXAM_CONFIG.examId}_${encodeURIComponent(normalizeName(studentName))}`;
+    }
+
+    function getAllResultsStorageKey() {
+      return `exam_all_results_${EXAM_CONFIG.examId}`;
+    }
+
+    function hasTakenExam(studentName) {
+      const clean = normalizeName(studentName);
+      if (!clean) return false;
+      try {
+        return localStorage.getItem(getAttemptStorageKey(clean)) !== null;
+      } catch {
+        return false;
+      }
+    }
+
+    function getSavedAttempt(studentName) {
+      try {
+        const raw = localStorage.getItem(getAttemptStorageKey(studentName));
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveAttemptAndRecord(examResult) {
+      try {
+        localStorage.setItem(
+          getAttemptStorageKey(examResult.studentName),
+          JSON.stringify(examResult)
+        );
+        const currentAll = getAllTeacherResults();
+        const filtered = currentAll.filter(
+          (item) => normalizeName(item.studentName) !== normalizeName(examResult.studentName)
+        );
+        localStorage.setItem(
+          getAllResultsStorageKey(),
+          JSON.stringify([examResult, ...filtered])
+        );
+      } catch (err) {
+        console.error("Storage error:", err);
+      }
+    }
+
+    function getAllTeacherResults() {
+      try {
+        const raw = localStorage.getItem(getAllResultsStorageKey());
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function deleteTeacherRecord(studentName) {
+      try {
+        const updated = getAllTeacherResults().filter(
+          (item) => normalizeName(item.studentName) !== normalizeName(studentName)
+        );
+        localStorage.setItem(getAllResultsStorageKey(), JSON.stringify(updated));
+      } catch (err) {
+        console.error("Delete error:", err);
+      }
+    }
+
+    function clearAllTeacherRecords() {
+      try {
+        localStorage.removeItem(getAllResultsStorageKey());
+      } catch (err) {
+        console.error("Clear error:", err);
+      }
+    }
+
+    function isAnswered(question, val) {
+      if (question.type === "mcq") {
+        return typeof val === "number" && val >= 0 && val < question.options.length;
+      }
+      return typeof val === "boolean";
+    }
+
+    function checkCorrect(question, val) {
+      if (question.type === "mcq") {
+        return val === question.correctIndex;
+      }
+      return val === question.correctBool;
+    }
+
+    function formatStudentAnswer(question, val) {
+      if (val === undefined || val === null) return "لم تتم الإجابة";
+      if (question.type === "mcq") {
+        const letters = ["أ", "ب", "ج", "د"];
+        const label = letters[val] ? `(${letters[val]}) ` : "";
+        return `${label}${question.options[val] ?? ""}`;
+      }
+      return val === true ? "صح ( ✓ )" : "خطأ ( ✕ )";
+    }
+
+    function formatCorrectAnswer(question) {
+      if (question.type === "mcq") {
+        const letters = ["أ", "ب", "ج", "د"];
+        const label = letters[question.correctIndex] ? `(${letters[question.correctIndex]}) ` : "";
+        return `${label}${question.options[question.correctIndex]}`;
+      }
+      return question.correctBool ? "صح ( ✓ )" : "خطأ ( ✕ )";
+    }
+
+    function formatSeconds(totalSecs) {
+      const safe = Math.max(0, Number(totalSecs) || 0);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getGradeInfo(percentage) {
+      if (percentage >= 90) return { label: "ممتاز ⭐", color: "#047857" };
+      if (percentage >= 80) return { label: "جيد جداً 🌟", color: "#0f766e" };
+      if (percentage >= 70) return { label: "جيد 👍", color: "#0369a1" };
+      if (percentage >= 50) return { label: "مقبول ✓", color: "#b45309" };
+      return { label: "يحتاج إلى مراجعة 📚", color: "#b91c1c" };
+    }
+
+    // =========================================================================
+    // توليد صورة بطاقة النتيجة عبر HTML5 Canvas
+    // =========================================================================
+    function buildResultImageBlob(examResult) {
+      return new Promise((resolve, reject) => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1000;
+          canvas.height = 640;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            reject(new Error("Canvas context unavailable"));
+            return;
+          }
+
+          const bgGrad = ctx.createLinearGradient(0, 0, 1000, 640);
+          bgGrad.addColorStop(0, "#f0fdfa");
+          bgGrad.addColorStop(1, "#eff6ff");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = "#0f766e";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+          ctx.strokeStyle = "#99f6e4";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+          const headerGrad = ctx.createLinearGradient(30, 30, 970, 175);
+          headerGrad.addColorStop(0, "#0f766e");
+          headerGrad.addColorStop(1, "#115e59");
+          ctx.fillStyle = headerGrad;
+          ctx.fillRect(30, 30, canvas.width - 60, 145);
+
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 34px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(`مدرسة ${EXAM_CONFIG.schoolName}`, 935, 85);
+
+          ctx.fillStyle = "#ccfbf1";
+          ctx.font = "bold 23px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(`${EXAM_CONFIG.gradeName}  |  ${EXAM_CONFIG.examTitle}`, 935, 132);
+
+          const badge = getGradeInfo(examResult.percentage);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(58, 64, 230, 74, 16);
+          } else {
+            ctx.rect(58, 64, 230, 74);
+          }
+          ctx.fill();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = badge.color;
+          ctx.font = "bold 23px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(badge.label, 173, 109);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 30px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(`اسم الطالب: ${examResult.studentName}`, 935, 240);
+
+          ctx.fillStyle = "#334155";
+          ctx.font = "bold 24px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(`معلم المادة: الأستاذ / ${EXAM_CONFIG.teacherName}`, 935, 290);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(65, 325, 870, 130, 20);
+          } else {
+            ctx.rect(65, 325, 870, 130);
+          }
+          ctx.fill();
+          ctx.strokeStyle = "#0d9488";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#0f766e";
+          ctx.font = "bold 42px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(
+            `الدرجة النهائية: ${examResult.score} من ${examResult.totalPoints}  (${examResult.percentage}%)`,
+            500,
+            405
+          );
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#475569";
+          ctx.font = "22px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText(`الزمن المستغرق: ${formatSeconds(examResult.timeTakenSeconds)}`, 935, 515);
+          ctx.fillText(`تاريخ ووقت التسليم: ${examResult.submittedAt}`, 935, 558);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#64748b";
+          ctx.font = "18px Cairo, Tahoma, Arial, sans-serif";
+          ctx.fillText("محاولة واحدة معتمدة إلكترونياً", 65, 558);
+
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("Image generation failed"));
+          }, "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function preparePreviewImage(examResult) {
+      try {
+        const blob = await buildResultImageBlob(examResult);
+        if (state.previewUrl) {
+          URL.revokeObjectURL(state.previewUrl);
+        }
+        state.previewUrl = URL.createObjectURL(blob);
+        render();
+      } catch (err) {
+        console.error("Preview image error:", err);
+      }
+    }
+
+    async function sendResultToWhatsApp() {
+      if (!state.result || state.sendingWa) return;
+      state.sendingWa = true;
+      state.waNotice = "";
+      render();
+
+      try {
+        const blob = await buildResultImageBlob(state.result);
+        const safeStudent = state.result.studentName.trim().replace(/\s+/g, "_");
+        const fileName = `نتيجة_${safeStudent}_${EXAM_CONFIG.examId}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+        const objectUrl = URL.createObjectURL(blob);
+
+        const waText = [
+          `السلام عليكم أستاذ ${EXAM_CONFIG.teacherName} (مدرسة ${EXAM_CONFIG.schoolName})`,
+          `الصف: ${EXAM_CONFIG.gradeName}`,
+          `اسم الطالب: ${state.result.studentName}`,
+          `الاختبار: ${EXAM_CONFIG.examTitle}`,
+          `الدرجة: ${state.result.score} / ${state.result.totalPoints} (${state.result.percentage}%)`,
+          `الزمن المستغرق: ${formatSeconds(state.result.timeTakenSeconds)}`,
+        ].join("\n");
+
+        let sharedDirectly = false;
+        if (
+          navigator.share &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] })
+        ) {
+          try {
+            await navigator.share({
+              title: EXAM_CONFIG.examTitle,
+              text: waText,
+              files: [file],
+            });
+            sharedDirectly = true;
+          } catch {
+            sharedDirectly = false;
+          }
+        }
+
+        if (!sharedDirectly) {
+          const dlLink = document.createElement("a");
+          dlLink.href = objectUrl;
+          dlLink.download = fileName;
+          document.body.appendChild(dlLink);
+          dlLink.click();
+          document.body.removeChild(dlLink);
+
+          const waUrl = `https://wa.me/${EXAM_CONFIG.whatsappPhone}?text=${encodeURIComponent(waText)}`;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+
+          state.waNotice =
+            "تم تنزيل صورة النتيجة على جهازك وفتح محادثة الواتساب مع الأستاذ إبراهيم الفيومى؛ قم بإرفاق الصورة المحمّلة في الرسالة وإرسالها.";
+        }
+      } catch (err) {
+        console.error("WhatsApp share error:", err);
+        state.waNotice = "تعذر تجهيز المشاركة تلقائياً؛ يمكنك تحميل الصورة PNG وإرسالها يدوياً.";
+      } finally {
+        state.sendingWa = false;
+        render();
+      }
+    }
+
+    // =========================================================================
+    // المؤقت والتسليم
+    // =========================================================================
+    function stopTimer() {
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerIntervalId = setInterval(() => {
+        if (state.stage !== "exam") {
+          stopTimer();
+          return;
+        }
+        if (state.secondsLeft <= 1) {
+          state.secondsLeft = 0;
+          stopTimer();
+          finalizeSubmission(true);
+          return;
+        }
+        state.secondsLeft -= 1;
+        updateTimerDomOnly();
+      }, 1000);
+    }
+
+    function updateTimerDomOnly() {
+      const timerEl = document.getElementById("live-timer-display");
+      if (timerEl) {
+        timerEl.textContent = formatSeconds(state.secondsLeft);
+      }
+    }
+
+    function finalizeSubmission(forcedByTimeout) {
+      if (submittedLock) return;
+
+      const missingQuestions = EXAM_CONFIG.questions.filter(
+        (q) => !isAnswered(q, state.answers[q.id])
+      );
+
+      if (!forcedByTimeout && missingQuestions.length > 0) {
+        state.unansweredIds = missingQuestions.map((q) => q.id);
+        const labels = missingQuestions
+          .map((q) => `${q.sectionTitle.replace("السؤال ", "س")} [${q.numberLabel}]`)
+          .join(" ، ");
+        state.examError = `جميع الأسئلة إجبارية! تبقى لديك (${missingQuestions.length}) سؤال لم تتم الإجابة عليه: ${labels}`;
+        render();
+
+        const targetEl = document.getElementById(`question-card-${missingQuestions[0].id}`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      submittedLock = true;
+      stopTimer();
+      state.examError = "";
+      state.unansweredIds = [];
+
+      const totalPoints = EXAM_CONFIG.questions.reduce((acc, q) => acc + q.points, 0);
+      const score = EXAM_CONFIG.questions.reduce(
+        (acc, q) => (checkCorrect(q, state.answers[q.id]) ? acc + q.points : acc),
+        0
+      );
+      const percentage = totalPoints > 0 ? Math.round((score / totalPoints) * 100) : 0;
+      const totalAllowedSecs = EXAM_CONFIG.durationMinutes * 60;
+      const timeTakenSeconds = Math.max(0, totalAllowedSecs - state.secondsLeft);
+
+      const examResult = {
+        studentName: state.studentName.trim(),
+        score,
+        totalPoints,
+        percentage,
+        submittedAt: new Date().toLocaleString("ar-SA"),
+        timeTakenSeconds,
+        answers: { ...state.answers },
+      };
+
+      saveAttemptAndRecord(examResult);
+      state.result = examResult;
+      state.isPreviousAttempt = false;
+      state.stage = "result";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      preparePreviewImage(examResult);
+    }
+
+    function exportTeacherCsv(records) {
+      const headers = [
+        "اسم الطالب",
+        "الدرجة",
+        "الدرجة الكلية",
+        "النسبة المئوية",
+        "الزمن المستغرق",
+        "تاريخ التسليم",
+      ];
+      const esc = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+      const rows = records.map((r) => [
+        esc(r.studentName),
+        esc(r.score),
+        esc(r.totalPoints),
+        esc(`${r.percentage}%`),
+        esc(formatSeconds(r.timeTakenSeconds)),
+        esc(r.submittedAt),
+      ]);
+      const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows.map((row) => row.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${EXAM_CONFIG.examTitle}_${EXAM_CONFIG.gradeName}_النتائج.csv`.replace(/\s+/g, "_");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // قوالب الواجهة
+    // =========================================================================
+    function renderHeader() {
+      return `
+        <header class="overflow-hidden rounded-3xl bg-gradient-to-l from-teal-800 via-teal-700 to-emerald-700 p-6 sm:p-8 text-white shadow-xl">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="space-y-1.5">
+              <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs sm:text-sm font-bold text-teal-50">
+                <span>مدرسة ${escapeHtml(EXAM_CONFIG.schoolName)}</span>
+                <span>•</span>
+                <span>${escapeHtml(EXAM_CONFIG.gradeName)}</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black leading-snug">
+                ${escapeHtml(EXAM_CONFIG.examTitle)}
+              </h1>
+              <p class="text-base sm:text-lg font-bold text-teal-100">
+                المعلم: <span class="text-white">${escapeHtml(EXAM_CONFIG.teacherName)}</span>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:flex-col sm:items-end">
+              <span class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-bold">
+                <span>⏱ المدة: ${EXAM_CONFIG.durationMinutes} دقيقة</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-bold">
+                <span>🔒 محاولة واحدة فقط</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/40 bg-amber-400/20 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-amber-100">
+                <span>★ جميع الأسئلة إجبارية (15 سؤالاً)</span>
+              </span>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderLoginStage() {
+      return `
+        <main class="mt-6 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-lg">
+          <div class="mx-auto max-w-xl">
+            <div class="mb-6 text-center">
+              <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-100 text-2xl font-black text-teal-800">
+                4
+              </div>
+              <h2 class="text-2xl font-black text-slate-900">تسجيل اسم الطالب</h2>
+              <p class="mt-1.5 text-base text-slate-600">
+                أهلاً بك يا بطل الصف الرابع! أدخل اسمك لبدء الاختبار.
+              </p>
+            </div>
+
+            <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm sm:text-base text-amber-900">
+              <p class="mb-1.5 font-extrabold">تعليمات الاختبار:</p>
+              <ul class="list-disc list-inside space-y-1 font-medium text-amber-800">
+                <li>المدة الزمنية المحددة للاختبار <strong>60 دقيقة</strong> ويُسلّم تلقائياً عند انتهاء الوقت.</li>
+                <li>الاختبار متاح <strong>مرة واحدة فقط</strong> لكل طالب.</li>
+                <li>جميع الأسئلة <strong>إجبارية</strong> ولا يمكن تسليم الاختبار قبل الإجابة على كل الأسئلة.</li>
+                <li>بعد التسليم تظهر النتيجة والإجابات والحل التفصيلي مع إمكانية إرسال صورة النتيجة للمعلم عبر الواتساب.</li>
+              </ul>
+            </div>
+
+            <form id="student-login-form" class="space-y-5">
+              <div>
+                <label for="student-name-input" class="mb-2 block text-lg font-extrabold text-slate-800">
+                  اسم الطالب <span class="text-red-600">*</span>
+                </label>
+                <input
+                  id="student-name-input"
+                  type="text"
+                  required
+                  value="${escapeHtml(state.studentName)}"
+                  placeholder="اكتب اسم الطالب هنا..."
+                  class="w-full rounded-2xl border-2 border-slate-300 bg-slate-50 px-5 py-4 text-lg font-bold text-slate-900 transition focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-500/15"
+                />
+              </div>
+
+              ${
+                state.loginError
+                  ? `<div class="rounded-xl border border-red-200 bg-red-50 p-4 text-base font-bold text-red-700">${escapeHtml(state.loginError)}</div>`
+                  : ""
+              }
+
+              <button
+                type="submit"
+                class="w-full rounded-2xl bg-gradient-to-l from-teal-700 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-lg shadow-teal-700/25 transition hover:from-teal-800 hover:to-emerald-700 active:scale-[0.99]"
+              >
+                بدء الاختبار (محاولة واحدة)
+              </button>
+            </form>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderExamStage() {
+      const answeredCount = EXAM_CONFIG.questions.filter((q) =>
+        isAnswered(q, state.answers[q.id])
+      ).length;
+      const progressPct = Math.round((answeredCount / EXAM_CONFIG.questions.length) * 100);
+      const urgent = state.secondsLeft <= 300;
+
+      const q1List = EXAM_CONFIG.questions.filter((q) => q.type === "mcq");
+      const q2List = EXAM_CONFIG.questions.filter((q) => q.type === "tf");
+
+      const q1Html = q1List
+        .map((q) => {
+          const missing = state.unansweredIds.includes(q.id);
+          const done = isAnswered(q, state.answers[q.id]);
+          const letters = ["أ", "ب", "ج", "د"];
+
+          const optionsHtml = q.options
+            .map((opt, idx) => {
+              const selected = state.answers[q.id] === idx;
+              return `
+                <button
+                  type="button"
+                  data-action="select-mcq"
+                  data-qid="${escapeHtml(q.id)}"
+                  data-idx="${idx}"
+                  class="flex items-center gap-3 rounded-xl border-2 p-4 text-right text-base sm:text-lg font-bold transition ${
+                    selected
+                      ? "border-teal-600 bg-teal-50 text-teal-950 shadow-sm"
+                      : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-teal-300 hover:bg-white"
+                  }"
+                >
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-black ${
+                    selected
+                      ? "border-teal-600 bg-teal-600 text-white"
+                      : "border-slate-300 bg-white text-slate-500"
+                  }">
+                    ${letters[idx] || idx + 1}
+                  </span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          return `
+            <div
+              id="question-card-${escapeHtml(q.id)}"
+              class="rounded-2xl border-2 bg-white p-5 sm:p-6 shadow-sm transition ${
+                missing
+                  ? "border-red-500 ring-4 ring-red-500/15"
+                  : done
+                  ? "border-teal-500/60"
+                  : "border-slate-200"
+              }"
+            >
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-800">
+                  إجباري • ${escapeHtml(q.sectionTitle)}
+                </span>
+                <span class="text-xs font-bold text-slate-500">(${q.points} درجات)</span>
+              </div>
+
+              <div class="mb-4 flex items-start gap-3">
+                <span
+                  aria-label="رقم السؤال ${escapeHtml(q.numberLabel)}"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-teal-700 bg-teal-50 text-lg font-black text-teal-900 shadow-xs"
+                >
+                  ${escapeHtml(q.numberLabel)}
+                </span>
+                <p class="pt-1 text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+                  ${escapeHtml(q.text)}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                ${optionsHtml}
+              </div>
+
+              ${
+                missing
+                  ? `<p class="mt-3 text-sm font-bold text-red-600">* هذا السؤال إجباري، يرجى اختيار إجابة.</p>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      const q2Html = q2List
+        .map((q) => {
+          const missing = state.unansweredIds.includes(q.id);
+          const currentVal = state.answers[q.id];
+
+          return `
+            <div
+              id="question-card-${escapeHtml(q.id)}"
+              class="rounded-2xl border-2 bg-white p-5 sm:p-6 shadow-sm transition ${
+                missing
+                  ? "border-red-500 ring-4 ring-red-500/15"
+                  : typeof currentVal === "boolean"
+                  ? "border-sky-500/60"
+                  : "border-slate-200"
+              }"
+            >
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg bg-sky-50 px-3 py-1 text-xs font-extrabold text-sky-800">
+                  إجباري • ${escapeHtml(q.sectionTitle)}
+                </span>
+                <span class="text-xs font-bold text-slate-500">(${q.points} درجات)</span>
+              </div>
+
+              <div class="mb-4 flex items-start gap-3">
+                <span
+                  aria-label="رقم السؤال ${escapeHtml(q.numberLabel)}"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-sky-700 bg-sky-50 text-lg font-black text-sky-900 shadow-xs"
+                >
+                  ${escapeHtml(q.numberLabel)}
+                </span>
+                <p class="pt-1 text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+                  ${escapeHtml(q.text)}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 sm:max-w-md">
+                <button
+                  type="button"
+                  data-action="select-tf"
+                  data-qid="${escapeHtml(q.id)}"
+                  data-val="true"
+                  class="flex items-center justify-center gap-2 rounded-xl border-2 py-3.5 px-4 text-lg font-black transition ${
+                    currentVal === true
+                      ? "border-emerald-600 bg-emerald-50 text-emerald-900 shadow-sm"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-300 hover:bg-white"
+                  }"
+                >
+                  <span>صح ( ✓ )</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-action="select-tf"
+                  data-qid="${escapeHtml(q.id)}"
+                  data-val="false"
+                  class="flex items-center justify-center gap-2 rounded-xl border-2 py-3.5 px-4 text-lg font-black transition ${
+                    currentVal === false
+                      ? "border-rose-600 bg-rose-50 text-rose-900 shadow-sm"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:border-rose-300 hover:bg-white"
+                  }"
+                >
+                  <span>خطأ ( ✕ )</span>
+                </button>
+              </div>
+
+              ${
+                missing
+                  ? `<p class="mt-3 text-sm font-bold text-red-600">* هذا السؤال إجباري، يرجى اختيار (صح) أو (خطأ).</p>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <form id="exam-submit-form" class="mt-6 space-y-6">
+          <div class="sticky top-2 z-30 rounded-2xl border-2 p-4 shadow-lg backdrop-blur-md ${
+            urgent
+              ? "border-red-500 bg-red-50/95 text-red-950"
+              : "border-teal-600/30 bg-white/95 text-slate-900"
+          }">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-slate-500">اسم الطالب</div>
+                <div class="text-base sm:text-lg font-black">${escapeHtml(state.studentName)}</div>
+              </div>
+
+              <div class="flex items-center gap-4 sm:gap-6">
+                <div class="text-center">
+                  <div class="text-xs font-bold text-slate-500">المجاب عليها</div>
+                  <div class="text-base sm:text-lg font-black text-teal-700">
+                    ${answeredCount} / ${EXAM_CONFIG.questions.length}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xl sm:text-2xl font-black ${
+                  urgent
+                    ? "timer-urgent bg-red-600 text-white shadow-md shadow-red-600/30"
+                    : "bg-slate-900 text-amber-300"
+                }">
+                  <span>⏱</span>
+                  <span id="live-timer-display">${formatSeconds(state.secondsLeft)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div
+                class="h-full rounded-full bg-gradient-to-l from-teal-600 to-emerald-500 transition-all duration-300"
+                style="width: ${progressPct}%"
+              ></div>
+            </div>
+          </div>
+
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-teal-800 px-5 py-3.5 text-white shadow">
+              <h2 class="text-lg sm:text-xl font-black">السؤال الأول — اختر الإجابة الصحيحة</h2>
+              <span class="rounded-lg bg-white/20 px-3 py-1 text-xs sm:text-sm font-bold">
+                5 فقرات × درجتان = 10 درجات
+              </span>
+            </div>
+            ${q1Html}
+          </section>
+
+          <section class="space-y-4 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sky-800 px-5 py-3.5 text-white shadow">
+              <h2 class="text-lg sm:text-xl font-black">السؤال الثاني — ضع علامة ( ✓ ) أو ( ✕ )</h2>
+              <span class="rounded-lg bg-white/20 px-3 py-1 text-xs sm:text-sm font-bold">
+                10 فقرات × درجتان = 20 درجة
+              </span>
+            </div>
+            ${q2Html}
+          </section>
+
+          ${
+            state.examError
+              ? `<div class="rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-base font-extrabold text-red-800 shadow-md">${escapeHtml(state.examError)}</div>`
+              : ""
+          }
+
+          <div class="pt-2 pb-4">
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-gradient-to-l from-teal-700 to-emerald-600 px-6 py-4 text-xl font-black text-white shadow-xl shadow-teal-700/25 transition hover:from-teal-800 hover:to-emerald-700 active:scale-[0.99]"
+            >
+              تسليم الاختبار وإظهار النتيجة
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderResultStage() {
+      const res = state.result;
+      if (!res) return "";
+
+      const reviewCardsHtml = EXAM_CONFIG.questions
+        .map((q) => {
+          const studentAns = res.answers ? res.answers[q.id] : undefined;
+          const correct = checkCorrect(q, studentAns);
+
+          return `
+            <div class="rounded-2xl border-2 p-4 sm:p-5 ${
+              correct
+                ? "border-emerald-200 bg-emerald-50/40"
+                : "border-rose-200 bg-rose-50/40"
+            }">
+              <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-600">${escapeHtml(q.sectionTitle)}</span>
+                <span class="rounded-lg px-2.5 py-1 text-xs font-black ${
+                  correct
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-rose-100 text-rose-800"
+                }">
+                  ${correct ? `إجابة صحيحة (+${q.points} درجات)` : `إجابة غير صحيحة (0 / ${q.points})`}
+                </span>
+              </div>
+
+              <div class="mb-3.5 flex items-start gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 text-base font-black ${
+                  correct
+                    ? "border-emerald-700 bg-emerald-100 text-emerald-950"
+                    : "border-rose-700 bg-rose-100 text-rose-950"
+                }">
+                  ${escapeHtml(q.numberLabel)}
+                </span>
+                <p class="pt-0.5 text-base sm:text-lg font-extrabold text-slate-900">
+                  ${escapeHtml(q.text)}
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-sm sm:text-base">
+                <div class="rounded-xl border border-slate-200 bg-white p-3">
+                  <span class="mb-1 block text-xs font-bold text-slate-500">إجابتك:</span>
+                  <span class="font-extrabold ${correct ? "text-emerald-700" : "text-rose-700"}">
+                    ${escapeHtml(formatStudentAnswer(q, studentAns))}
+                  </span>
+                </div>
+
+                <div class="rounded-xl border border-emerald-200 bg-white p-3">
+                  <span class="mb-1 block text-xs font-bold text-slate-500">الإجابة الصحيحة:</span>
+                  <span class="font-extrabold text-emerald-800">
+                    ${escapeHtml(formatCorrectAnswer(q))}
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-xl border border-sky-200/80 bg-sky-50/80 p-3.5 text-sm sm:text-base text-slate-800">
+                <span class="font-black text-sky-900">الحل والشرح: </span>
+                <span class="font-medium leading-relaxed">${escapeHtml(q.explanation)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <main class="mt-6 space-y-6">
+          ${
+            state.isPreviousAttempt
+              ? `<div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-base font-bold text-amber-900">
+                  تنبيه: لقد قمت بأداء هذا الاختبار مسبقاً (محاولة واحدة فقط)، وهذه نتيجتك المعتمدة:
+                </div>`
+              : ""
+          }
+
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl">
+            <div class="text-center">
+              <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-2xl font-black text-emerald-700">
+                ✓
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900">نتيجة الاختبار</h2>
+              <p class="mt-1 text-lg font-bold text-teal-700">
+                الطالب: ${escapeHtml(res.studentName)}
+              </p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4 text-center">
+                <div class="text-sm font-bold text-teal-800">الدرجة</div>
+                <div class="mt-1 text-3xl font-black text-teal-950">
+                  ${res.score} <span class="text-lg font-bold">/ ${res.totalPoints}</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-center">
+                <div class="text-sm font-bold text-sky-800">النسبة المئوية</div>
+                <div class="mt-1 text-3xl font-black text-sky-950">${res.percentage}%</div>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center">
+                <div class="text-sm font-bold text-slate-600">الزمن المستغرق</div>
+                <div class="mt-1 font-mono text-2xl font-black text-slate-900">
+                  ${formatSeconds(res.timeTakenSeconds)}
+                </div>
+              </div>
+            </div>
+
+            ${
+              state.previewUrl
+                ? `
+                  <div class="mt-7">
+                    <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-base font-extrabold text-slate-800">معاينة صورة النتيجة:</span>
+                      <button
+                        type="button"
+                        data-action="download-image"
+                        class="rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2 text-sm font-bold text-slate-800 transition hover:bg-slate-200"
+                      >
+                        تنزيل الصورة PNG
+                      </button>
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border-2 border-teal-600/30 bg-slate-100 shadow-md">
+                      <img
+                        src="${state.previewUrl}"
+                        alt="صورة نتيجة الاختبار"
+                        class="h-auto w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                `
+                : ""
+            }
+
+            <div class="mt-7 space-y-3">
+              <button
+                type="button"
+                data-action="send-whatsapp"
+                ${state.sendingWa ? "disabled" : ""}
+                class="w-full rounded-2xl bg-[#25D366] px-6 py-4 text-lg sm:text-xl font-black text-white shadow-lg shadow-emerald-600/25 transition hover:bg-[#1ebe5d] disabled:opacity-60"
+              >
+                ${
+                  state.sendingWa
+                    ? "جاري تجهيز صورة النتيجة..."
+                    : `إرسال صورة النتيجة للمعلم (${escapeHtml(EXAM_CONFIG.whatsappDisplay)}) عبر الواتساب`
+                }
+              </button>
+
+              ${
+                state.waNotice
+                  ? `<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm sm:text-base font-bold text-emerald-900">${escapeHtml(state.waNotice)}</div>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <section class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl space-y-5">
+            <div class="border-b border-slate-200 pb-4">
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">
+                الإجابات والحل التفصيلي
+              </h3>
+              <p class="mt-1 text-sm text-slate-600">
+                مراجعة شاملة لإجاباتك والإجابات الصحيحة مع شرح الحل لكل فقرة.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              ${reviewCardsHtml}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderTeacherPanel() {
+      if (!state.showTeacherPanel) return "";
+
+      const allRecords = getAllTeacherResults();
+      const q = normalizeName(state.teacherSearch);
+      const filtered = q
+        ? allRecords.filter((r) => normalizeName(r.studentName).includes(q))
+        : [...allRecords];
+
+      if (state.teacherSort === "scoreDesc") {
+        filtered.sort((a, b) => b.score - a.score);
+      } else if (state.teacherSort === "scoreAsc") {
+        filtered.sort((a, b) => a.score - b.score);
+      }
+
+      const count = allRecords.length;
+      const avg =
+        count > 0
+          ? Number(
+              (allRecords.reduce((sum, r) => sum + (Number(r.score) || 0), 0) / count).toFixed(1)
+            )
+          : 0;
+      const maxScore =
+        count > 0 ? Math.max(...allRecords.map((r) => Number(r.score) || 0)) : 0;
+
+      const rowsHtml = filtered
+        .map(
+          (item, idx) => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-500">${idx + 1}</td>
+              <td class="p-3 font-extrabold text-slate-900">${escapeHtml(item.studentName)}</td>
+              <td class="p-3 font-black text-teal-800">${item.score} / ${item.totalPoints}</td>
+              <td class="p-3 font-bold text-slate-700">${item.percentage}%</td>
+              <td class="p-3 font-mono text-slate-600">${formatSeconds(item.timeTakenSeconds)}</td>
+              <td class="p-3 text-xs sm:text-sm text-slate-600">${escapeHtml(item.submittedAt)}</td>
+              <td class="p-3 text-center">
+                <button
+                  type="button"
+                  data-action="delete-student"
+                  data-student="${escapeHtml(item.studentName)}"
+                  class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 transition hover:bg-red-100"
+                >
+                  حذف
+                </button>
+              </td>
+            </tr>
+          `
+        )
+        .join("");
+
+      return `
+        <section class="mt-6 rounded-3xl border-2 border-teal-700 bg-white p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <h3 class="text-xl font-black text-slate-900">
+                لوحة المعلم — ${escapeHtml(EXAM_CONFIG.teacherName)}
+              </h3>
+              <p class="text-sm text-slate-500">
+                مدرسة ${escapeHtml(EXAM_CONFIG.schoolName)} | ${escapeHtml(EXAM_CONFIG.gradeName)}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-action="close-teacher-panel"
+              class="rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-200"
+            >
+              إغلاق اللوحة
+            </button>
+          </div>
+
+          ${
+            !state.teacherUnlocked
+              ? `
+                <form id="teacher-passcode-form" class="mt-6 max-w-md space-y-4">
+                  <label for="teacher-passcode-input" class="block text-base font-extrabold text-slate-800">
+                    أدخل الرقم السري للمعلم:
+                  </label>
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <input
+                      id="teacher-passcode-input"
+                      type="password"
+                      autocomplete="off"
+                      placeholder="الرقم السري"
+                      class="flex-1 rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-bold text-slate-900 focus:border-teal-600 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      class="rounded-xl bg-teal-700 px-6 py-3 text-base font-bold text-white transition hover:bg-teal-800"
+                    >
+                      دخول
+                    </button>
+                  </div>
+                  ${
+                    state.teacherAuthError
+                      ? `<p class="text-sm font-bold text-red-700">${escapeHtml(state.teacherAuthError)}</p>`
+                      : ""
+                  }
+                </form>
+              `
+              : `
+                <div class="mt-6 space-y-6">
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div class="rounded-2xl border border-teal-100 bg-teal-50/70 p-4">
+                      <div class="text-sm font-bold text-teal-800">عدد الطلاب</div>
+                      <div class="mt-1 text-3xl font-black text-teal-950">${count}</div>
+                    </div>
+                    <div class="rounded-2xl border border-sky-100 bg-sky-50/70 p-4">
+                      <div class="text-sm font-bold text-sky-800">متوسط الدرجات</div>
+                      <div class="mt-1 text-3xl font-black text-sky-950">${avg}</div>
+                    </div>
+                    <div class="rounded-2xl border border-amber-100 bg-amber-50/70 p-4">
+                      <div class="text-sm font-bold text-amber-800">أعلى درجة</div>
+                      <div class="mt-1 text-3xl font-black text-amber-950">${maxScore}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                    <input
+                      id="teacher-search-input"
+                      type="text"
+                      value="${escapeHtml(state.teacherSearch)}"
+                      placeholder="ابحث باسم الطالب..."
+                      class="w-full max-w-md rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                    />
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <select
+                        id="teacher-sort-select"
+                        class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:border-teal-600 focus:outline-none"
+                      >
+                        <option value="recent" ${state.teacherSort === "recent" ? "selected" : ""}>
+                          الأحدث تسليماً
+                        </option>
+                        <option value="scoreDesc" ${state.teacherSort === "scoreDesc" ? "selected" : ""}>
+                          الأعلى درجة
+                        </option>
+                        <option value="scoreAsc" ${state.teacherSort === "scoreAsc" ? "selected" : ""}>
+                          الأقل درجة
+                        </option>
+                      </select>
+
+                      <button
+                        type="button"
+                        data-action="export-csv"
+                        ${count === 0 ? "disabled" : ""}
+                        class="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        تصدير CSV (Excel)
+                      </button>
+
+                      ${
+                        !state.confirmClearAll
+                          ? `
+                            <button
+                              type="button"
+                              data-action="ask-clear-all"
+                              ${count === 0 ? "disabled" : ""}
+                              class="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              مسح الكل
+                            </button>
+                          `
+                          : `
+                            <div class="flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-1.5">
+                              <span class="text-xs font-bold text-red-800">تأكيد المسح؟</span>
+                              <button
+                                type="button"
+                                data-action="confirm-clear-all"
+                                class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-red-700"
+                              >
+                                نعم
+                              </button>
+                              <button
+                                type="button"
+                                data-action="cancel-clear-all"
+                                class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-700"
+                              >
+                                إلغاء
+                              </button>
+                            </div>
+                          `
+                      }
+                    </div>
+                  </div>
+
+                  ${
+                    filtered.length === 0
+                      ? `<div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-8 text-center text-sm font-bold text-slate-500">
+                          لا توجد نتائج طلاب مسجلة حالياً.
+                        </div>`
+                      : `
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                          <table class="w-full border-collapse bg-white text-right text-sm">
+                            <thead>
+                              <tr class="border-b border-slate-200 bg-slate-100 text-slate-800">
+                                <th class="p-3 font-extrabold">#</th>
+                                <th class="p-3 font-extrabold">اسم الطالب</th>
+                                <th class="p-3 font-extrabold">الدرجة</th>
+                                <th class="p-3 font-extrabold">النسبة</th>
+                                <th class="p-3 font-extrabold">الزمن</th>
+                                <th class="p-3 font-extrabold">وقت التسليم</th>
+                                <th class="p-3 font-extrabold text-center">إجراء</th>
+                              </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                              ${rowsHtml}
+                            </tbody>
+                          </table>
+                        </div>
+                      `
+                  }
+                </div>
+              `
+          }
+        </section>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      if (!root) return;
+
+      let stageHtml = "";
+      if (state.stage === "login") stageHtml = renderLoginStage();
+      else if (state.stage === "exam") stageHtml = renderExamStage();
+      else if (state.stage === "result") stageHtml = renderResultStage();
+
+      root.innerHTML = `
+        <div class="mx-auto max-w-4xl">
+          ${renderHeader()}
+          ${stageHtml}
+          <footer class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-5 text-sm text-slate-500">
+            <span class="font-medium">
+              مدرسة ${escapeHtml(EXAM_CONFIG.schoolName)} — ${escapeHtml(EXAM_CONFIG.examTitle)}
+            </span>
+            <button
+              type="button"
+              data-action="toggle-teacher-panel"
+              class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-teal-600 hover:text-teal-700"
+            >
+              ${state.showTeacherPanel ? "إخفاء لوحة المعلم" : "لوحة المعلم"}
+            </button>
+          </footer>
+          ${renderTeacherPanel()}
+        </div>
+      `;
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const loginForm = document.getElementById("student-login-form");
+      if (loginForm) {
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inputEl = document.getElementById("student-name-input");
+          const rawName = inputEl ? inputEl.value : "";
+          const cleanName = rawName.trim();
+
+          if (cleanName.length < 3) {
+            state.loginError = "يرجى كتابة اسم الطالب بشكل واضح (3 أحرف على الأقل).";
+            state.studentName = rawName;
+            render();
+            return;
+          }
+
+          state.studentName = cleanName;
+          state.loginError = "";
+
+          if (hasTakenExam(cleanName)) {
+            const prev = getSavedAttempt(cleanName);
+            if (prev) {
+              state.result = prev;
+              state.isPreviousAttempt = true;
+              state.stage = "result";
+              render();
+              preparePreviewImage(prev);
+              return;
+            }
+            state.loginError = "عذراً، لقد تم أداء هذا الاختبار مسبقاً ولا يُسمح بإعادته.";
+            render();
+            return;
+          }
+
+          submittedLock = false;
+          state.answers = {};
+          state.unansweredIds = [];
+          state.examError = "";
+          state.waNotice = "";
+          state.secondsLeft = EXAM_CONFIG.durationMinutes * 60;
+          state.isPreviousAttempt = false;
+          state.stage = "exam";
+          render();
+          startTimer();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      const examForm = document.getElementById("exam-submit-form");
+      if (examForm) {
+        examForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          finalizeSubmission(false);
+        });
+      }
+
+      const teacherPassForm = document.getElementById("teacher-passcode-form");
+      if (teacherPassForm) {
+        teacherPassForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const passEl = document.getElementById("teacher-passcode-input");
+          const entered = passEl ? passEl.value.trim() : "";
+          if (entered === EXAM_CONFIG.teacherPasscode) {
+            state.teacherUnlocked = true;
+            state.teacherAuthError = "";
+          } else {
+            state.teacherAuthError = "الرقم السري غير صحيح.";
+          }
+          render();
+        });
+      }
+
+      const searchInput = document.getElementById("teacher-search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          state.teacherSearch = e.target.value;
+          render();
+          const restored = document.getElementById("teacher-search-input");
+          if (restored) {
+            restored.focus();
+            restored.setSelectionRange(restored.value.length, restored.value.length);
+          }
+        });
+      }
+
+      const sortSelect = document.getElementById("teacher-sort-select");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          state.teacherSort = e.target.value;
+          render();
+        });
+      }
+
+      document.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-action");
+          if (action === "select-mcq") {
+            const qid = btn.getAttribute("data-qid");
+            const idx = Number(btn.getAttribute("data-idx"));
+            if (qid) {
+              state.answers[qid] = idx;
+              state.unansweredIds = state.unansweredIds.filter((id) => id !== qid);
+              state.examError = "";
+              render();
+            }
+          } else if (action === "select-tf") {
+            const qid = btn.getAttribute("data-qid");
+            const val = btn.getAttribute("data-val") === "true";
+            if (qid) {
+              state.answers[qid] = val;
+              state.unansweredIds = state.unansweredIds.filter((id) => id !== qid);
+              state.examError = "";
+              render();
+            }
+          } else if (action === "send-whatsapp") {
+            sendResultToWhatsApp();
+          } else if (action === "download-image") {
+            if (state.previewUrl && state.result) {
+              const safeStudent = state.result.studentName.trim().replace(/\s+/g, "_");
+              const link = document.createElement("a");
+              link.href = state.previewUrl;
+              link.download = `نتيجة_${safeStudent}_${EXAM_CONFIG.examId}.png`;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }
+          } else if (action === "toggle-teacher-panel") {
+            state.showTeacherPanel = !state.showTeacherPanel;
+            render();
+          } else if (action === "close-teacher-panel") {
+            state.showTeacherPanel = false;
+            render();
+          } else if (action === "export-csv") {
+            exportTeacherCsv(getAllTeacherResults());
+          } else if (action === "ask-clear-all") {
+            state.confirmClearAll = true;
+            render();
+          } else if (action === "confirm-clear-all") {
+            clearAllTeacherRecords();
+            state.confirmClearAll = false;
+            render();
+          } else if (action === "cancel-clear-all") {
+            state.confirmClearAll = false;
+            render();
+          } else if (action === "delete-student") {
+            const name = btn.getAttribute("data-student");
+            if (name) {
+              deleteTeacherRecord(name);
+              render();
+            }
+          }
+        });
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
+```
